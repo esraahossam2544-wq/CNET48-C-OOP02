@@ -17,3 +17,19 @@
 //They support stronger encapsulation with advanced access modifiers
 //Easier to maintain and scale as the project grows
 #endregion
+#region q2
+//a) Which class is the parent class?
+//Shipment is the parent class (base class).
+
+//b) Which class is the child class?
+//ExpressShipment is the child class (derived class), since it inherits from Shipment.
+
+//c) What members are inherited by ExpressShipment?
+//ExpressShipment inherits the TrackingCode property (public string, with get and set) from Shipment. It also has its own additional member, ExtraFee, which is not inherited but defined directly in ExpressShipment.
+
+//d) Why is inheritance better than duplicating the same code in multiple classes?
+
+//-Avoids code duplication — shared members like TrackingCode are written once in Shipment instead of repeated in every shipment type
+//-Easier maintenance — if you need to change or fix something in TrackingCode, you only update it in one place (Shipment), and all child classes automatically get the update
+//-Better organization — models the real-world relationship clearly (an ExpressShipment is a Shipment)
+#endregion
