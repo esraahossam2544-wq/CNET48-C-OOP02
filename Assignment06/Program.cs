@@ -33,3 +33,115 @@
 //-Easier maintenance — if you need to change or fix something in TrackingCode, you only update it in one place (Shipment), and all child classes automatically get the update
 //-Better organization — models the real-world relationship clearly (an ExpressShipment is a Shipment)
 #endregion
+#region part05
+//using System;
+
+//namespace Assignment06
+//{
+//    class Program
+//    {
+//        static void Main(string[] args)
+//        {
+//            // 1. Create a DeliveryCenter
+//            DeliveryCenter center = new DeliveryCenter();
+
+//            // 2. Read the center name from the user
+//            Console.Write("Enter Delivery Center Name: ");
+//            center.CenterName = Console.ReadLine();
+
+//            // 3. Create one StandardShipment
+//            Console.WriteLine("\n--- Standard Shipment ---");
+//            Console.Write("Tracking Code: ");
+//            string trackingCode1 = Console.ReadLine();
+//            Console.Write("Description: ");
+//            string description1 = Console.ReadLine();
+//            Console.Write("Weight: ");
+//            decimal weight1 = decimal.Parse(Console.ReadLine());
+//            Console.Write("Delivery Fee: ");
+//            decimal fee1 = decimal.Parse(Console.ReadLine());
+//            Console.Write("City: ");
+//            string city1 = Console.ReadLine();
+//            Console.Write("Street: ");
+//            string street1 = Console.ReadLine();
+//            DeliveryAddress address1 = new DeliveryAddress(city1, street1);
+
+//            StandardShipment standard = new StandardShipment(trackingCode1, description1, weight1, fee1, address1);
+
+//            // 4. Create one ExpressShipment
+//            Console.WriteLine("\n--- Express Shipment ---");
+//            Console.Write("Tracking Code: ");
+//            string trackingCode2 = Console.ReadLine();
+//            Console.Write("Description: ");
+//            string description2 = Console.ReadLine();
+//            Console.Write("Weight: ");
+//            decimal weight2 = decimal.Parse(Console.ReadLine());
+//            Console.Write("Delivery Fee: ");
+//            decimal fee2 = decimal.Parse(Console.ReadLine());
+//            Console.Write("City: ");
+//            string city2 = Console.ReadLine();
+//            Console.Write("Street: ");
+//            string street2 = Console.ReadLine();
+//            DeliveryAddress address2 = new DeliveryAddress(city2, street2);
+//            Console.Write("Extra Fee: ");
+//            decimal extraFee = decimal.Parse(Console.ReadLine());
+
+//            ExpressShipment express = new ExpressShipment(trackingCode2, description2, weight2, fee2, address2, extraFee);
+
+//            // 5. Create one InternationalShipment
+//            Console.WriteLine("\n--- International Shipment ---");
+//            Console.Write("Tracking Code: ");
+//            string trackingCode3 = Console.ReadLine();
+//            Console.Write("Description: ");
+//            string description3 = Console.ReadLine();
+//            Console.Write("Weight: ");
+//            decimal weight3 = decimal.Parse(Console.ReadLine());
+//            Console.Write("Delivery Fee: ");
+//            decimal fee3 = decimal.Parse(Console.ReadLine());
+//            Console.Write("City: ");
+//            string city3 = Console.ReadLine();
+//            Console.Write("Street: ");
+//            string street3 = Console.ReadLine();
+//            DeliveryAddress address3 = new DeliveryAddress(city3, street3);
+//            Console.Write("Destination Country: ");
+//            string destinationCountry = Console.ReadLine();
+//            Console.Write("Customs Fee: ");
+//            decimal customsFee = decimal.Parse(Console.ReadLine());
+
+//            InternationalShipment international = new InternationalShipment(trackingCode3, description3, weight3, fee3, address3, destinationCountry, customsFee);
+
+//            // 6. Add the shipments to the delivery center
+//            center.AddShipment(standard);
+//            center.AddShipment(express);
+//            center.AddShipment(international);
+
+//            // 7. Print all shipments
+//            Console.WriteLine("\n--- All Shipments ---");
+//            center.PrintAllShipments();
+
+//            // 8. Search for a shipment using the existing tracking code indexer
+//            Console.Write("\nEnter tracking code to search: ");
+//            string searchCode = Console.ReadLine();
+//            Shipment found = center[searchCode];
+//            if (found != null)
+//            {
+//                Console.WriteLine("Found:");
+//                found.PrintShipment();
+//            }
+//            else
+//            {
+//                Console.WriteLine("Shipment not found.");
+//            }
+
+//            // 9. Remove one shipment using its tracking code
+//            Console.Write("\nEnter tracking code to remove: ");
+//            string removeCode = Console.ReadLine();
+//            bool removed = center.RemoveShipment(removeCode);
+//            Console.WriteLine(removed ? "Shipment removed." : "Shipment not found.");
+
+//            // 10. Print the remaining shipments
+//            Console.WriteLine("\n--- Remaining Shipments ---");
+//            center.PrintAllShipments();
+//        }
+//    }
+//}
+#endregion
