@@ -46,6 +46,10 @@ namespace Assignment06
             {
                 get { return base.EstimatedCost + CustomsFee; }
             }
+            public virtual string GenerateCustomsReport()
+            {
+                return $"Customs Report - Country: {DestinationCountry}, Fee: {CustomsFee}";
+            }
         }
     }
 }

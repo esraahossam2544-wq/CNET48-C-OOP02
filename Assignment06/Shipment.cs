@@ -53,7 +53,7 @@ namespace Assignment06
                 set { destination = value; }
             }
 
-            public decimal EstimatedCost
+            public virtual decimal EstimatedCost
             {
                 get { return DeliveryFee + ((decimal)Weight * 5); }
             }
@@ -85,8 +85,8 @@ namespace Assignment06
                     DeliveryFee = newFee;
             }
 
-            // PrintShipment: prints all shipment information, including the estimated cost
-            public void PrintShipment()
+            // PrintShipment: prints all shipmentF information, including the estimated cost
+            public virtual void PrintShipment()
             {
                 Console.WriteLine("Tracking Code: " + TrackingCode);
                 Console.WriteLine("Description: " + Description);
@@ -98,4 +98,13 @@ namespace Assignment06
         }
 
     }
-}
+    public void UpdateWeight(decimal newWeight)
+        {
+            Weight = newWeight;
+        }
+
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            Weight = newWeight + extraPackingWeight;
+        }
+    }

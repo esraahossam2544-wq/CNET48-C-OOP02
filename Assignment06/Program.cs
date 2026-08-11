@@ -145,3 +145,121 @@
 //    }
 //}
 #endregion
+using System;
+
+namespace Assignment06
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // a. Create a Driver
+            Driver driver = new Driver("D001", "Mohamed Ali", "01012345678");
+
+            // b. Create a DeliveryCenter
+            DeliveryCenter center = new DeliveryCenter();
+            Console.Write("Enter Delivery Center Name: ");
+            center.CenterName = Console.ReadLine();
+
+            // c. Assign the Driver to the DeliveryCenter
+            center.Driver = driver;
+
+            // d. Create one StandardShipment
+            DeliveryAddress address1 = new DeliveryAddress("Cairo", "Street 1");
+            StandardShipment standard = new StandardShipment("STD001", "Books", 2, 20, address1);
+
+            // e. Create one ExpressShipment
+            DeliveryAddress address2 = new DeliveryAddress("Giza", "Street 2");
+            ExpressShipment express = new ExpressShipment("EXP001", "Electronics", 3, 30, address2, 15);
+
+            // f. Create one InternationalShipment
+            DeliveryAddress address3 = new DeliveryAddress("Alex", "Street 3");
+            InternationalShipment international = new InternationalShipment("INT001", "Clothes", 5, 50, address3, "Germany", 40);
+
+            // g. Add all shipments to the DeliveryCenter
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            // h. Print all shipments using PrintAllShipments()
+            Console.WriteLine("\n--- All Shipments (PrintAllShipments) ---");
+            center.PrintAllShipments();
+
+            // i. Call DeliveryHelper.PrintShipmentDetails() for each shipment
+            Console.WriteLine("\n--- Using DeliveryHelper ---");
+            DeliveryHelper.PrintShipmentDetails(standard);
+            DeliveryHelper.PrintShipmentDetails(express);
+            DeliveryHelper.PrintShipmentDetails(international);
+
+            // j. Demonstrate both versions of UpdateWeight()
+            Console.WriteLine("\n--- UpdateWeight Demonstration ---");
+            standard.UpdateWeight(10);
+            Console.WriteLine($"After UpdateWeight(10): Weight = {standard.Weight}");
+
+            express.UpdateWeight(10, 2);
+            Console.WriteLine($"After UpdateWeight(10, 2): Weight = {express.Weight}");
+
+            // k. Build a Shipment[] holding mixed types and print all of them in a loop
+            Console.WriteLine("\n--- Mixed Shipment Array ---");
+            Shipment[] mixedShipments = new Shipment[] { standard, express, international };
+            foreach (Shipment s in mixedShipments)
+            {
+                s.PrintShipment();
+            }
+            Console.WriteLine("\n--- Sealed Class Demonstration ---");
+            CompletedShipment completed = new CompletedShipment("CMP001", "Finished Order", 1, 10, address1);
+            completed.PrintShipment();
+            // CompletedShipment is sealed: no class can inherit from it (e.g. "class X : CompletedShipment" would fail to compile)
+
+            Console.WriteLine("\n--- Sealed Method Demonstration ---");
+            PriorityInternationalShipment priority = new PriorityInternationalShipment("PRI001", "Urgent Package", 4, 60, address3, "France", 45);
+            Console.WriteLine(priority.GenerateCustomsReport());
+            // GenerateCustomsReport() is sealed in PriorityInternationalShipment: 
+            // any class inheriting from it cannot override this method again
+        }
+    }
+}
+#region theoritical
+//q1 a
+//Method Overloading:
+
+//Creating more than one method with the same name in the same class, but with different parameters (in number or type)
+//Resolved at compile time
+//Has nothing to do with inheritance
+
+//Method Overriding:
+
+//Replacing the implementation of a method inherited from a parent class in a child class
+//Requires the parent method to be virtual and the child to use override
+//Same name, exact same parameters
+//Resolved at runtime
+//b
+//static Binding(Early Binding):
+
+//The compiler decides which method to call at compile time
+//Happens with regular (non-virtual) methods, and all overloaded methods
+
+//Dynamic Binding (Late Binding):
+
+//The method to call is decided at runtime, based on the actual type of the object
+//Only happens with virtual + override (this is the foundation of polymorphism)
+//q2 
+//A sealed class means no other class can inherit from it.
+//
+//b) Difference between a sealed class and a sealed method:
+
+//A sealed class blocks inheritance from the entire class — no other class can inherit from it at all, 
+//    meaning none of its members can be extended or overridden by any subclass, because there simply can't be a subclass.
+
+//A sealed method only blocks overriding of that one specific method. The rest of the class can still be inherited from normally, 
+//    and any other virtual methods in it remain free to be overridden — only that particular sealed method is locked from further overriding.
+//c
+//No, it cannot. 
+//    That's exactly the purpose of the sealed keyword — it stops the override chain at that point. 
+//    Once a method (which was already overridden once) is marked sealed, any class that inherits from that point onward is not allowed to override it again.
+//    This is used when you want to guarantee that a specific piece of behavior stays fixed and unchangeable at every further level of inheritance,
+//    no matter how many more subclasses get created later.
+#endregion
+
+
+
