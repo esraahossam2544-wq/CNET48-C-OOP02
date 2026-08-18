@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CNET48;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
     namespace Assignment06
     {
-        public class ExpressShipment : Shipment
+        public class ExpressShipment : Shipment,ITrackable,IInsurable
         {
             private decimal extraFee;
 
@@ -21,7 +22,8 @@ using System.Threading.Tasks;
                 }
             }
 
-            public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee)
+            public ExpressShipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination, 
+                decimal extraFee)
                 : base(trackingCode, description, weight, deliveryFee, destination)
             {
                 ExtraFee = extraFee;
@@ -29,17 +31,29 @@ using System.Threading.Tasks;
 
             public override decimal EstimatedCost
             {
-                get { return base.EstimatedCost + ExtraFee; }
+                get { return DeliveryFee+(Weight*5)+ExtraFee; }
             }
         public override void PrintShipment()
         {
-            base.PrintShipment();
-            Console.WriteLine($"DestinationCountry:{DestinationCountry");
-            Console.WriteLine($"Custom fee:{CustomsFee":{CustomFee});
-         }
-           
-        
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Extra Fee: {ExtraFee}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
+
+
+    }
     }
 }
     }

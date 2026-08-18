@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CNET48;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Assignment06
 {
-    internal class DeliveryCenter
+    public class DeliveryCenter
     {
         namespace Assignment06
     {
@@ -91,6 +92,17 @@ namespace Assignment06
                 {
                     if (s != null)
                         s.PrintShipment();
+                }
+            }
+            public void PrintTrackingStatuses()
+            {
+                Console.WriteLine("\n--- Tracking Statuses ---");
+                foreach (var item in shipments)
+                {
+                    if (item is ITrackable trackable)
+                    {
+                        Console.WriteLine(trackable.GetTrackingStatus());
+                    }
                 }
             }
         }

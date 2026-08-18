@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Assignment06
 {
-    internal class Shipment
+    internal abstract class Shipment
     {
         public class Shipment
         {
@@ -53,9 +53,9 @@ namespace Assignment06
                 set { destination = value; }
             }
 
-            public virtual decimal EstimatedCost
+            public abstract decimal EstimatedCost
             {
-                get { return DeliveryFee + ((decimal)Weight * 5); }
+                get ; 
             }
 
             // Constructor 1: receives only trackingCode, uses default values
@@ -86,15 +86,9 @@ namespace Assignment06
             }
 
             // PrintShipment: prints all shipmentF information, including the estimated cost
-            public virtual void PrintShipment()
-            {
-                Console.WriteLine("Tracking Code: " + TrackingCode);
-                Console.WriteLine("Description: " + Description);
-                Console.WriteLine("Weight: " + Weight);
-                Console.WriteLine("Delivery Fee: " + DeliveryFee);
-                Console.WriteLine("Destination: " + Destination.GetFullAddress());
-                Console.WriteLine("Estimated Cost: " + EstimatedCost);
-            }
+            public abstract void PrintShipment();
+            
+               
         }
 
     }

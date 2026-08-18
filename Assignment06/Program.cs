@@ -304,6 +304,54 @@
 //Yes, a class can implement multiple interfaces — there's no limit on how many interfaces a single class can implement.
 
 
-    #endregion
+#endregion
+#region practical oop04
+using Assignment06;
+using CNET48;
 
+static void Main(string[] args)
+{
+    // a, b, c. Create instances of shipments
+    StandardShipment standard = new StandardShipment("SH-101", "Cairo", 500m);
+    ExpressShipment express = new ExpressShipment("SH-102", "Alexandria", 800m);
+    InternationalShipment international = new InternationalShipment("SH-103", "Dubai", 2000m);
 
+    // d. Add all shipments to DeliveryCenter
+    DeliveryCenter center = new DeliveryCenter();
+    center.AddShipment(standard);
+    center.AddShipment(express);
+    center.AddShipment(international);
+
+    // e. Print all shipment details
+    Console.WriteLine("=== All Shipments Details ===");
+    center.PrintAllShipments();
+
+    // f. Print tracking status of every shipment via DeliveryReport / DeliveryCenter
+    Console.WriteLine("\n=== Tracking Statuses via DeliveryReport ===");
+    DeliveryReport.PrintShipment(standard);
+    DeliveryReport.PrintShipment(express);
+    DeliveryReport.PrintShipment(international);
+
+    // g. Print insurance cost of every shipment via DeliveryReport
+    Console.WriteLine("\n=== Insurance Costs via DeliveryReport ===");
+    DeliveryReport.PrintInsurance(standard);
+    DeliveryReport.PrintInsurance(express);
+    DeliveryReport.PrintInsurance(international);
+
+    // h. Store in ITrackable[] array and print tracking statuses
+    Console.WriteLine("\n=== ITrackable Polymorphism ===");
+    ITrackable[] trackableItems = new ITrackable[] { standard, express, international };
+    foreach (ITrackable item in trackableItems)
+    {
+        Console.WriteLine(item.GetTrackingStatus());
+    }
+
+    // i. Store in IInsurable[] array and print insurance values
+    Console.WriteLine("\n=== IInsurable Polymorphism ===");
+    IInsurable[] insurableItems = new IInsurable[] { standard, express, international };
+    foreach (IInsurable item in insurableItems)
+    {
+        Console.WriteLine($"Insurance: {item.CalculateInsurance():C}");
+    }
+}
+#endregion

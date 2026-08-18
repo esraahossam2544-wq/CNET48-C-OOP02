@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CNET48;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace Assignment06
 {
     internal class InternationalShipment
     {
-        public class InternationalShipment : Shipment
+        public class InternationalShipment : Shipment,ITrackable,IInsurable
         {
             private string destinationCountry;
             private decimal customsFee;
@@ -44,11 +45,26 @@ namespace Assignment06
 
             public override decimal EstimatedCost
             {
-                get { return base.EstimatedCost + CustomsFee; }
+                get { return DeliveryFee + (Weight * 5) + CustomsFee; }
             }
-            public virtual string GenerateCustomsReport()
+
+            public override void PrintShipment()
             {
-                return $"Customs Report - Country: {DestinationCountry}, Fee: {CustomsFee}";
+                Console.WriteLine($"Tracking Code: {TrackingCode}");
+                Console.WriteLine($"Description: {Description}");
+                Console.WriteLine($"Weight: {Weight}");
+                Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+                Console.WriteLine($"Destination Country: {DestinationCountry}");
+                Console.WriteLine($"Customs Fee: {CustomsFee}");
+                Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            }
+            public string GetTrackingStatus()
+            {
+                return $"Shipment {TrackingCode} has been Delivered.";
+            }
+            public decimal CalculateInsurance()
+            {
+                return EstimatedCost * 0.12m;
             }
         }
     }
