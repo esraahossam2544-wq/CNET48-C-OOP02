@@ -253,6 +253,57 @@
 ////    This is used when you want to guarantee that a specific piece of behavior stays fixed and unchangeable at every further level of inheritance,
 ////    no matter how many more subclasses get created later.
 #endregion
+#region Theoritical Part
+//a) What is Abstraction in Object-Oriented Programming?
 
+//Abstraction means hiding the internal implementation details of an object and exposing only the essential features or behaviors
+//    that are relevant to the user of that object. Instead of showing how something works, you only expose what it does.
+
+//In C#, abstraction is achieved through abstract classes and interfaces — they define what a class must do, without specifying 
+//how it does it. The actual implementation is left to the derived classes.
+//b) Why is abstraction considered one of the four pillars of OOP?
+
+//Abstraction is one of the four pillars (alongside Encapsulation, Inheritance, and Polymorphism) because it:
+//Reduces complexity — the user of a class only needs to know what it can do, not the internal logic behind it
+//Improves maintainability — implementation details can change internally 
+//without affecting the code that uses the class, as long as the exposed structure stays the same
+//Enforces a contract — abstract classes and interfaces force derived classes to provide their own implementation of specific members,
+//    ensuring consistency across different types
+//Supports scalability — as seen in your project, new shipment types can be added later
+//question02
+
+//a) Difference between an Abstract Class and an Interface:
+
+//An abstract class can contain fully implemented methods with a body, alongside abstract members that must be implemented by derived classes. 
+//    It can also hold fields and properties with actual state (values), and it's allowed to have constructors. Regarding inheritance, \
+//    a class can only inherit from one abstract class,
+//    since C# doesn't support multiple class inheritance. Access modifiers like public, protected, and private can be freely used on its members.
+
+//An interface, on the other hand, traditionally only declares method signatures without any implementation (before C# 8) and cannot hold fields or 
+//    properties with actual values — only property declarations. It cannot have constructors, and all its members are implicitly public. 
+//    Unlike abstract classes, a class can implement multiple interfaces at the same time, which makes interfaces useful for
+//    defining shared capabilities across unrelated classes.
+
+//b) When would you choose an Interface instead of an Abstract Class?
+
+//You choose an Interface when:
+
+//You need to define a capability that unrelated classes can share, regardless of their inheritance hierarchy,
+//    even though they don't share a common parent class)
+//The class already inherits from another class (since C# doesn't allow multiple inheritance of classes, but does allow implementing multiple interfaces)
+//You only need to define what must be done, with no shared implementation or state between the classes
+
+//You choose an Abstract Class when:
+
+//The derived classes share common state or behavior that you want to implement once and reuse (like TrackingCode, Weight, or a shared constructor)
+//You want to enforce a strong "is-a" relationship .
+//c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+
+//No, a class cannot inherit from multiple abstract classes — C# only supports single inheritance for classes (abstract or not).
+//    A class can only have one direct base class.
+//Yes, a class can implement multiple interfaces — there's no limit on how many interfaces a single class can implement.
+
+
+    #endregion
 
 

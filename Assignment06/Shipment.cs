@@ -107,4 +107,5 @@ namespace Assignment06
         {
             Weight = newWeight + extraPackingWeight;
         }
+
     }
